@@ -14,7 +14,7 @@ const (
 )
 
 type PolicyVersion struct {
-	WorkspaceID    string          `json:"workspace_id"`
+	TenantID       string          `json:"tenant_id"`
 	Policy         RetentionPolicy `json:"policy"`
 	Status         PolicyStatus    `json:"status"`
 	Revision       int64           `json:"revision"`
@@ -39,7 +39,7 @@ const (
 type CleanupJob struct {
 	ID             int64         `json:"id"`
 	JobID          string        `json:"job_id"`
-	WorkspaceID    string        `json:"workspace_id"`
+	TenantID       string        `json:"tenant_id"`
 	OperationID    string        `json:"operation_id,omitempty"`
 	PolicyKey      string        `json:"policy_key"`
 	PolicyVersion  string        `json:"policy_version"`
@@ -99,7 +99,7 @@ type SubjectRequest struct {
 	ID                int64                `json:"id"`
 	RequestID         string               `json:"request_id"`
 	IdempotencyKey    string               `json:"-"`
-	WorkspaceID       string               `json:"workspace_id"`
+	TenantID          string               `json:"tenant_id"`
 	Kind              SubjectRequestKind   `json:"kind"`
 	Status            SubjectRequestStatus `json:"status"`
 	SubjectType       string               `json:"subject_type"`
@@ -123,10 +123,10 @@ type SubjectRequest struct {
 
 // SubjectExecutionStep is the shared, idempotent completion record for one
 // owner operation within a subject request. The physical identity is
-// (workspace_id, request_id, owner, operation); Payload is the owner's typed
+// (tenant_id, request_id, owner, operation); Payload is the owner's typed
 // replay result.
 type SubjectExecutionStep struct {
-	WorkspaceID string          `json:"workspace_id"`
+	TenantID    string          `json:"tenant_id"`
 	RequestID   string          `json:"request_id"`
 	Owner       string          `json:"owner"`
 	Operation   string          `json:"operation"`
@@ -138,7 +138,7 @@ type ExternalErasure struct {
 	ID              int64     `json:"id"`
 	RequestID       string    `json:"request_id"`
 	ParentRequestID string    `json:"parent_request_id"`
-	WorkspaceID     string    `json:"workspace_id"`
+	TenantID        string    `json:"tenant_id"`
 	ConnectorKey    string    `json:"connector_key"`
 	ProviderRef     string    `json:"provider_ref"`
 	Status          string    `json:"status"`
@@ -147,10 +147,10 @@ type ExternalErasure struct {
 }
 
 // DeletionRegistration survives online erasure so restored backups can reapply
-// the same subject deletion before the restored workspace is served.
+// the same subject deletion before the restored tenant is served.
 type DeletionRegistration struct {
 	RequestID        string    `json:"request_id"`
-	WorkspaceID      string    `json:"workspace_id"`
+	TenantID         string    `json:"tenant_id"`
 	ResolvedIdentity string    `json:"resolved_identity"`
 	BackupPending    bool      `json:"backup_pending"`
 	Evidence         string    `json:"evidence"`
@@ -160,7 +160,7 @@ type DeletionRegistration struct {
 type ArchiveEntry struct {
 	ID            int64           `json:"id"`
 	ArtifactID    string          `json:"artifact_id"`
-	WorkspaceID   string          `json:"workspace_id"`
+	TenantID      string          `json:"tenant_id"`
 	Owner         string          `json:"owner"`
 	SourceTable   string          `json:"source_table"`
 	ResourceID    string          `json:"resource_id"`
@@ -173,14 +173,14 @@ type ArchiveEntry struct {
 }
 
 type AuditEvidence struct {
-	ID          string          `json:"id"`
-	WorkspaceID string          `json:"workspace_id"`
-	Event       string          `json:"event"`
-	ActorID     string          `json:"actor_id"`
-	ResourceID  string          `json:"resource_id"`
-	PolicyKey   string          `json:"policy_key,omitempty"`
-	Payload     json.RawMessage `json:"payload"`
-	CreatedAt   time.Time       `json:"created_at"`
+	ID         string          `json:"id"`
+	TenantID   string          `json:"tenant_id"`
+	Event      string          `json:"event"`
+	ActorID    string          `json:"actor_id"`
+	ResourceID string          `json:"resource_id"`
+	PolicyKey  string          `json:"policy_key,omitempty"`
+	Payload    json.RawMessage `json:"payload"`
+	CreatedAt  time.Time       `json:"created_at"`
 }
 
 type Metrics struct {

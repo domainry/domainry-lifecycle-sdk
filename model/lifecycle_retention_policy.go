@@ -48,15 +48,15 @@ type RetentionPolicy struct {
 	MinimumRetention        time.Duration            `json:"minimum_retention"`
 	StatusRetention         map[string]time.Duration `json:"status_retention,omitempty"`
 	ReplayWindow            time.Duration            `json:"replay_window,omitempty"`
-	WorkspaceMayExtend      bool                     `json:"workspace_may_extend"`
-	WorkspaceMayReduce      bool                     `json:"workspace_may_reduce"`
+	TenantMayExtend         bool                     `json:"tenant_may_extend"`
+	TenantMayReduce         bool                     `json:"tenant_may_reduce"`
 	LegalHoldEligible       bool                     `json:"legal_hold_eligible"`
 	BackupBehavior          BackupBehavior           `json:"backup_behavior"`
 	EraseBehavior           EraseBehavior            `json:"erase_behavior"`
 	RequiredReferenceChecks []string                 `json:"required_reference_checks,omitempty"`
 }
 
-type WorkspaceRetentionOverride struct {
-	WorkspaceID string        `json:"workspace_id"`
-	Retention   time.Duration `json:"retention"`
+type TenantRetentionOverride struct {
+	TenantID  string        `json:"tenant_id"`
+	Retention time.Duration `json:"retention"`
 }

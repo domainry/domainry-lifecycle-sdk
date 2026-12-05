@@ -9,9 +9,9 @@ import (
 )
 
 // AccountErasureApproval is trusted Action provenance, resolved and frozen by
-// Runtime. Project handlers never select a workspace or an Identity user here.
+// Runtime. Project handlers never select a tenant or an Identity user here.
 type AccountErasureApproval struct {
-	WorkspaceID string `json:"workspace_id"`
+	TenantID    string `json:"tenant_id"`
 	RequestID   string `json:"request_id"`
 	SubjectID   string `json:"subject_id"`
 	RequestedBy string `json:"requested_by"`
@@ -25,12 +25,12 @@ type AccountErasureApproval struct {
 }
 
 type AccountErasureReference struct {
-	WorkspaceID string
-	RequestID   string
-	OwnerOrgID  string
-	BindingKey  string
-	ObjectKey   string
-	ProfileID   string
+	TenantID   string
+	RequestID  string
+	OwnerOrgID string
+	BindingKey string
+	ObjectKey  string
+	ProfileID  string
 }
 
 // AccountErasures queues approved business requests inside the caller's Action

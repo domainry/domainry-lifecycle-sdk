@@ -11,7 +11,7 @@ const (
 )
 
 type ResourceTarget struct {
-	WorkspaceID  string `json:"workspace_id"`
+	TenantID     string `json:"tenant_id"`
 	Owner        string `json:"owner,omitempty"`
 	ResourceType string `json:"resource_type,omitempty"`
 	ResourceID   string `json:"resource_id,omitempty"`
@@ -20,7 +20,7 @@ type ResourceTarget struct {
 type LegalHold struct {
 	ID            int64      `json:"id"`
 	HoldID        string     `json:"hold_id"`
-	WorkspaceID   string     `json:"workspace_id"`
+	TenantID      string     `json:"tenant_id"`
 	Owner         string     `json:"owner,omitempty"`
 	ResourceType  string     `json:"resource_type,omitempty"`
 	ResourceID    string     `json:"resource_id,omitempty"`

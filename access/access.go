@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-const InstallationWorkspaceID = "default"
+const InstallationTenantID = "default"
 
 type SystemScopeKind string
 
@@ -37,7 +37,7 @@ func (s SystemScope) Valid() bool {
 
 type Principal struct {
 	UserID      string
-	WorkspaceID string
+	TenantID    string
 	Known       bool
 	SystemScope SystemScope
 	Permissions map[string]struct{}
@@ -58,9 +58,9 @@ func NewSystemPrincipal(userID string, scope SystemScope, permissions ...string)
 	return Principal{UserID: strings.TrimSpace(userID), Known: scope.Valid(), SystemScope: scope, Permissions: grants}
 }
 
-func ValidateWorkspaceID(value string) error {
+func ValidateTenantID(value string) error {
 	if strings.TrimSpace(value) == "" {
-		return fmt.Errorf("workspace id is required")
+		return fmt.Errorf("tenant id is required")
 	}
 	return nil
 }
@@ -72,16 +72,16 @@ func ValidateSystemScope(scope SystemScope) error {
 	return nil
 }
 
-type WorkspaceID struct{ value string }
+type TenantID struct{ value string }
 
-func NewWorkspaceID(value string) (WorkspaceID, error) {
-	if err := ValidateWorkspaceID(value); err != nil {
-		return WorkspaceID{}, err
+func NewTenantID(value string) (TenantID, error) {
+	if err := ValidateTenantID(value); err != nil {
+		return TenantID{}, err
 	}
-	return WorkspaceID{value: strings.TrimSpace(value)}, nil
+	return TenantID{value: strings.TrimSpace(value)}, nil
 }
 
-func (id WorkspaceID) String() string { return id.value }
+func (id TenantID) String() string { return id.value }
 
 type SystemCommandScope struct{ scope SystemScope }
 type SystemQueryScope struct{ scope SystemScope }

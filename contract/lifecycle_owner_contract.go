@@ -75,7 +75,7 @@ type ExternalErasureHandler interface {
 }
 
 type SubjectExportWrite struct {
-	WorkspaceID      string
+	TenantID         string
 	RequestID        string
 	ResolvedIdentity string
 	CreatedBy        string
@@ -98,11 +98,11 @@ type SubjectArtifactStore interface {
 }
 
 type SubjectFileReference struct {
-	WorkspaceID string `json:"workspace_id"`
-	ObjectKey   string `json:"object_key"`
-	RecordID    string `json:"record_id"`
-	FieldKey    string `json:"field_key"`
-	Reference   string `json:"reference"`
+	TenantID  string `json:"tenant_id"`
+	ObjectKey string `json:"object_key"`
+	RecordID  string `json:"record_id"`
+	FieldKey  string `json:"field_key"`
+	Reference string `json:"reference"`
 }
 
 type SubjectFileEvidence struct {
@@ -127,7 +127,7 @@ type SubjectFileVersionDeleter interface {
 }
 
 // SubjectExportDeleter removes a previously issued subject export in one
-// workspace. An absent file is a successful retry after durable preparation.
+// tenant. An absent file is a successful retry after durable preparation.
 type SubjectExportDeleter interface {
 	DeleteSubjectExport(context.Context, string, string) error
 }
@@ -135,7 +135,7 @@ type SubjectExportDeleter interface {
 type UploadArtifact struct {
 	ID          int64     `json:"id"`
 	ArtifactID  string    `json:"artifact_id"`
-	WorkspaceID string    `json:"workspace_id"`
+	TenantID    string    `json:"tenant_id"`
 	ObjectKey   string    `json:"object_key"`
 	FieldKey    string    `json:"field_key"`
 	Filename    string    `json:"filename"`
@@ -153,11 +153,11 @@ const (
 )
 
 // FileScanEvidence is Runtime-owned evidence for one immutable upload. Receipt
-// is a Runtime signature over workspace, file identity, content identity and
+// is a Runtime signature over tenant, file identity, content identity and
 // the scanner outcome; project code cannot mint or mutate it.
 type FileScanEvidence struct {
 	ArtifactID  string    `json:"artifact_id"`
-	WorkspaceID string    `json:"workspace_id,omitempty"`
+	TenantID    string    `json:"tenant_id,omitempty"`
 	Filename    string    `json:"filename,omitempty"`
 	ContentType string    `json:"content_type,omitempty"`
 	ObjectKey   string    `json:"object_key,omitempty"`
